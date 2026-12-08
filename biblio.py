@@ -18,7 +18,10 @@ class Bibliotheque:
     def ajouter_livre(self, code, titre, exemplaires=1):
         if exemplaires < 1:
             raise ValueError("au moins un exemplaire")
-        self.livres[code] = {"titre": titre, "exemplaires": exemplaires}
+        if code in self.livres:
+            self.livres[code]["exemplaires"] += exemplaires
+        else:
+            self.livres[code] = {"titre": titre, "exemplaires": exemplaires}
 
     def prets_de(self, adherent):
         return [p for p in self.prets if p["adherent"] == adherent]
