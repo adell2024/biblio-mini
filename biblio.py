@@ -32,7 +32,7 @@ class Bibliotheque:
             raise ErreurPret("livre inconnu")
         if self.disponibles(code) <= 0:
             raise ErreurPret("aucun exemplaire disponible")
-        if len(self.prets_de(adherent)) > MAX_PRETS:
+        if len(self.prets_de(adherent)) >= MAX_PRETS:
             raise ErreurPret("trop de prêts en cours")
         echeance = jour + timedelta(days=DUREE_PRET)
         self.prets.append({"adherent": adherent, "code": code, "echeance": echeance})

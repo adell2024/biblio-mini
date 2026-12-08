@@ -29,6 +29,15 @@ class TestBiblio(unittest.TestCase):
         self.assertEqual(self.b.retards(echeance), [])
         self.assertEqual(len(self.b.retards(echeance + timedelta(days=1))), 1)
 
+    def test_limite_3_prets_en_cours(self):
+        for code in ("L1", "L2", "L3", "L4"):
+            self.b.ajouter_livre(code, code, 1)
+        self.b.emprunter("a1", "L1", J0)
+        self.b.emprunter("a1", "L2", J0)
+        self.b.emprunter("a1", "L3", J0)
+        with self.assertRaises(ErreurPret):
+            self.b.emprunter("a1", "L4", J0)
+
 
 if __name__ == "__main__":
     unittest.main()
