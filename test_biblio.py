@@ -38,6 +38,10 @@ class TestBiblio(unittest.TestCase):
         with self.assertRaises(ErreurPret):
             self.b.emprunter("a1", "L4", J0)
 
+    def test_ajouter_un_livre_connu_cumule_les_exemplaires(self):
+        self.b.ajouter_livre("ALG", "Algorithmique pour les curieux", 2)
+        self.assertEqual(self.b.disponibles("ALG"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
